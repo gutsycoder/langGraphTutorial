@@ -38,6 +38,8 @@ builder.add_edge("generate_questions", "do_research")
 builder.add_edge("do_research", "synthesize")
 builder.add_edge("synthesize", END) 
 graph = builder.compile()
+print(graph.get_graph().draw_mermaid())
+
 if __name__ == "__main__":
     result = graph.invoke({"topic": "The impact of AI on education"})
     print("\n===FINAL RESULT===\n")
